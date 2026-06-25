@@ -1,0 +1,1282 @@
+.app-header {
+  text-align: center;
+  margin-bottom: 0;
+  padding: 32px 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.app-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Tabs */
+.tab-nav {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Search */
+.search-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: var(--bg-hover);
+}
+
+.search-result-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  padding: 4px;
+}
+
+.search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-name {
+  font-size: 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.search-result-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.search-result-disabled:hover {
+  background: none;
+}
+
+.search-result-disabled img {
+  filter: grayscale(0.8);
+}
+
+.search-result-conflict {
+  font-size: 11px;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.search-loading,
+.search-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Loot List */
+.loot-section {
+  margin-top: 8px;
+}
+
+.loot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.loot-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.clear-btn {
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.loot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loot-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.loot-item:hover {
+  border-color: var(--border-light);
+}
+
+.loot-item-image {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.loot-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.loot-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loot-item-short {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loot-item-price-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.loot-item-unit-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.loot-item-total-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.loot-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.qty-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.qty-display {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 15px;
+  min-width: 28px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  margin-left: 8px;
+}
+
+.remove-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* Total Bar */
+.total-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border-top: 2px solid var(--accent);
+  padding: 16px 24px;
+  z-index: 50;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.total-bar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.total-item-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.total-value {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.total-value span {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.empty-state p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Loading */
+.loading-overlay {
+  text-align: center;
+  padding: 48px;
+  color: var(--text-muted);
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar */
+.search-results::-webkit-scrollbar {
+  width: 6px;
+}
+.search-results::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+.search-results::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Price Popup */
+.price-popup-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.price-details-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.price-details-btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.price-popup {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 280px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 200;
+  overflow: hidden;
+}
+
+.price-popup-header {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+}
+
+.price-popup-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-popup-tab {
+  flex: 1;
+  padding: 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.price-popup-tab:hover {
+  color: var(--text-secondary);
+}
+
+.price-popup-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.price-popup-section {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-popup-section:last-child {
+  border-bottom: none;
+}
+
+.price-popup-section-label {
+  padding: 4px 14px 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.price-popup-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.price-popup-row.best {
+  color: var(--text-primary);
+  background: var(--accent-dim);
+}
+
+.price-popup-row.muted {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.price-popup-value {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-popup-value.flea {
+  color: var(--accent);
+}
+
+.best-badge {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'Roboto Condensed', sans-serif;
+  background: var(--accent);
+  color: var(--bg-primary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+/* Loadout Builder */
+.loadout-builder {
+  padding-bottom: 80px;
+}
+
+.loadout-section {
+  margin-bottom: 28px;
+}
+
+.loadout-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.loadout-slot {
+  margin-bottom: 12px;
+}
+
+.loadout-slot-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.loadout-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* Slot Search */
+.slot-search {
+  position: relative;
+}
+
+.slot-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'Roboto Condensed', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.slot-search-input:focus {
+  border-color: var(--accent);
+}
+
+.slot-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.slot-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+/* PMC Silhouette Layout */
+.pmc-layout {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+  position: relative;
+}
+
+.pmc-silhouette-container {
+  width: 200px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+
+.pmc-image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.pmc-character-image {
+  width: 100%;
+  height: auto;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 8px rgba(200, 170, 110, 0.15));
+  pointer-events: none;
+}
+
+.pmc-overlay-item {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pmc-overlay-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(200, 170, 110, 0.5));
+  opacity: 0.9;
+}
+
+.pmc-overlay-item.conflict .pmc-overlay-icon {
+  opacity: 0.5;
+  filter: drop-shadow(0 0 5px rgba(231, 76, 60, 0.6));
+}
+
+.pmc-overlay-conflict-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  background: var(--danger);
+  border: 1.5px solid var(--bg-primary);
+  border-radius: 50%;
+}
+
+.pmc-gear-slots {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pmc-slots-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pmc-slot {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.pmc-slot-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.pmc-slot-filled {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pmc-slot-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.pmc-slot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pmc-slot-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pmc-slot-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.pmc-slot .slot-search-input {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+/* Gear Price Popup */
+.gear-price-popup-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.gear-price-btn {
+  width: 26px;
+  height: 26px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.gear-price-btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.gear-price-popup {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 280px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 500;
+  overflow: hidden;
+}
+
+/* Conflict Warnings */
+.pmc-slot-conflict {
+  border-color: var(--danger);
+  background: rgba(231, 76, 60, 0.08);
+}
+
+.conflict-warning {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--danger);
+  line-height: 1.5;
+}
+
+.conflict-item-name {
+  font-weight: 700;
+  color: #f5a6a0;
+}
+
+.conflict-item-name + .conflict-item-name::before {
+  content: ", ";
+  font-weight: 400;
+  color: var(--danger);
+}
+
+/* Barters */
+.barter-entry {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.barter-entry:last-child {
+  border-bottom: none;
+}
+
+.barter-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.barter-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 4px;
+}
+
+.barter-item-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  padding: 1px;
+}
+
+.barter-item-name {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barter-item-count {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.trader-level {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Roboto Mono', monospace;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* Weapon Builder */
+.weapon-build {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.weapon-build-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+
+.weapon-build-image {
+  width: 80px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.weapon-build-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.weapon-build-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weapon-build-short {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.weapon-build-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Weapon Slots */
+.weapon-slots {
+  border-top: 1px solid var(--border);
+}
+
+.weapon-slots-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.loading-spinner.small {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+  margin: 0;
+}
+
+.weapon-build-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-tertiary);
+}
+
+.weapon-build-total-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.weapon-build-total {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Mod Slot */
+.mod-slot {
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-slot:last-child {
+  border-bottom: none;
+}
+
+.mod-slot-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  min-height: 42px;
+}
+
+.mod-slot.depth-1 .mod-slot-header { padding-left: 32px; }
+.mod-slot.depth-2 .mod-slot-header { padding-left: 48px; }
+.mod-slot.depth-3 .mod-slot-header { padding-left: 64px; }
+
+.mod-slot-name {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  min-width: 90px;
+  flex-shrink: 0;
+}
+
+.mod-slot-required {
+  color: var(--accent);
+  margin-left: 2px;
+}
+
+.mod-slot-empty {
+  flex: 1;
+  position: relative;
+}
+
+.mod-slot-add {
+  width: 100%;
+  padding: 6px 12px;
+  background: none;
+  border: 1px dashed var(--border-light);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.mod-slot-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mod-slot-selected {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  min-width: 0;
+}
+
+.mod-slot-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.mod-slot-selected-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mod-slot-selected-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.mod-slot-change,
+.mod-slot-clear {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.mod-slot-change:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mod-slot-clear:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Mod Dropdown */
+.mod-dropdown {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mod-dropdown-filter {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'Roboto Condensed', sans-serif;
+  outline: none;
+}
+
+.mod-dropdown-filter::placeholder {
+  color: var(--text-muted);
+}
+
+.mod-dropdown-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.mod-dropdown-list::-webkit-scrollbar {
+  width: 5px;
+}
+.mod-dropdown-list::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+.mod-dropdown-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.mod-dropdown-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.mod-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.mod-dropdown-item:hover {
+  background: var(--bg-hover);
+}
+
+.mod-dropdown-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.mod-dropdown-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mod-dropdown-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mod-dropdown-price {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.mod-sub-slots {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.remove-btn.small {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .pmc-layout {
+    flex-direction: column;
+  }
+  .pmc-silhouette-container {
+    width: 140px;
+    margin: 0 auto 16px;
+    position: static;
+  }
+  .pmc-gear-slots {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .loot-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .loot-item-price-section {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+  }
+  .total-value {
+    font-size: 20px;
+  }
+  .weapon-build-main {
+    flex-wrap: wrap;
+  }
+}
