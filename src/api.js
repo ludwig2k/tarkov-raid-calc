@@ -193,6 +193,141 @@ export function formatPrice(price) {
   return new Intl.NumberFormat("en-US").format(Math.round(price));
 }
 
+const MAPS_QUERY = `
+  query {
+    maps {
+      id
+      name
+      normalizedName
+      description
+      raidDuration
+      players
+      enemies
+      accessKeys { id name shortName iconLink }
+      locks {
+        lockType
+        needsPower
+        position { x y z }
+        key { id name shortName iconLink }
+      }
+      bosses {
+        boss {
+          name
+          normalizedName
+          imagePortraitLink
+        }
+        spawnChance
+        spawnLocations {
+          spawnKey
+          name
+          chance
+        }
+      }
+      spawns {
+        zoneName
+        position { x y z }
+        categories
+      }
+    }
+  }
+`;
+
+export async function fetchMaps() {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: MAPS_QUERY }),
+  });
+  const json = await res.json();
+  return json.data.maps;
+}
+
+export function getMapKeys(map) {
+  const keyMap = new Map();
+  for (const lock of map.locks || []) {
+    if (!lock.key) continue;
+    const existing = keyMap.get(lock.key.id);
+    if (existing) {
+      if (lock.position) existing.positions.push(lock.position);
+    } else {
+      keyMap.set(lock.key.id, {
+        ...lock.key,
+        positions: lock.position ? [lock.position] : [],
+      });
+    }
+  }
+  for (const key of map.accessKeys || []) {
+    if (!keyMap.has(key.id)) {
+      keyMap.set(key.id, { ...key, positions: [] });
+    }
+  }
+  return Array.from(keyMap.values());
+}
+
+export function getMapBosses(map) {
+  const zonePositions = new Map();
+  for (const spawn of map.spawns || []) {
+    if (spawn.zoneName && !zonePositions.has(spawn.zoneName)) {
+      zonePositions.set(spawn.zoneName, spawn.position);
+    }
+  }
+
+  const result = [];
+  for (const bossSpawn of map.bosses || []) {
+    const positions = [];
+    for (const loc of bossSpawn.spawnLocations) {
+      const pos = zonePositions.get(loc.spawnKey);
+      if (pos) {
+        positions.push({ position: pos, name: loc.name, chance: loc.chance });
+      }
+    }
+    if (positions.length > 0) {
+      result.push({
+        boss: bossSpawn.boss,
+        spawnChance: bossSpawn.spawnChance,
+        positions,
+      });
+    }
+  }
+  return result;
+}
+
+const ROUTES_API = "/api/routes";
+
+export async function fetchRoutes(mapId) {
+  const url = mapId ? `${ROUTES_API}?map_id=${encodeURIComponent(mapId)}` : ROUTES_API;
+  const res = await fetch(url);
+  return res.json();
+}
+
+export async function fetchRoute(routeId) {
+  const res = await fetch(`${ROUTES_API}/${routeId}`);
+  return res.json();
+}
+
+export async function createRoute(data) {
+  const res = await fetch(ROUTES_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function updateRoute(routeId, data) {
+  const res = await fetch(`${ROUTES_API}/${routeId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function deleteRoute(routeId) {
+  const res = await fetch(`${ROUTES_API}/${routeId}`, { method: "DELETE" });
+  return res.json();
+}
+
 export function itemHasCategory(item, categoryName) {
   return (item.categories || []).some((c) => c.name === categoryName);
 }

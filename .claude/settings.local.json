@@ -1,7 +1,27 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:api.tarkov.dev)"
+      "WebFetch(domain:api.tarkov.dev)",
+      "WebFetch(domain:tarkov.dev)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/the-hideout/tarkov-dev/refs/heads/main/src/pages/maps/index.js\")",
+      "Bash(curl -s \"https://api.github.com/repos/the-hideout/tarkov-dev/git/trees/main?recursive=1\")",
+      "Bash(python -m json.tool)",
+      "Bash(grep -E \"\\\\.jsx?$|\\\\.tsx?$\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/features/maps/index.js\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/pages/map/map-images.mjs\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json\")",
+      "Bash(python -c ' *)",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Customs.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Factory.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Shoreline.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Interchange.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Reserve.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Woods.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Lighthouse.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/StreetsOfTarkov.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/GroundZero.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Terminal.svg\")",
+      "Bash(curl -s \"https://assets.tarkov.dev/maps/svg/Icebreaker.svg\")"
     ]
   }
 }

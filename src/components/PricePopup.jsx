@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { formatPrice } from "../api";
 
 const SOURCE_LABELS = {
@@ -23,19 +24,42 @@ const CURRENCY_SYMBOLS = {
 export default function PricePopup({ item }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("sell");
+  const btnRef = useRef(null);
   const popupRef = useRef(null);
+  const [pos, setPos] = useState({ top: 0, left: 0, flipUp: false });
+
+  const updatePos = useCallback(() => {
+    if (!btnRef.current) return;
+    const r = btnRef.current.getBoundingClientRect();
+    const popupH = 320;
+    const flipUp = r.bottom + popupH + 8 > window.innerHeight;
+    setPos({
+      top: flipUp ? r.top : r.bottom + 4,
+      left: Math.min(r.right, window.innerWidth - 290),
+      flipUp,
+    });
+  }, []);
 
   useEffect(() => {
+    if (!open) return;
+    updatePos();
     function handleClick(e) {
-      if (popupRef.current && !popupRef.current.contains(e.target)) {
+      if (
+        popupRef.current && !popupRef.current.contains(e.target) &&
+        btnRef.current && !btnRef.current.contains(e.target)
+      ) {
         setOpen(false);
       }
     }
-    if (open) {
-      document.addEventListener("mousedown", handleClick);
-      return () => document.removeEventListener("mousedown", handleClick);
-    }
-  }, [open]);
+    document.addEventListener("mousedown", handleClick);
+    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", updatePos);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", updatePos);
+    };
+  }, [open, updatePos]);
 
   const fleaLow = item.low24hPrice || item.lastLowPrice || 0;
   const traderSells = (item.sellFor || []).filter(
@@ -53,16 +77,26 @@ export default function PricePopup({ item }) {
     : null;
 
   return (
-    <div className="price-popup-wrapper" ref={popupRef}>
+    <div className="price-popup-wrapper">
       <button
         className="price-details-btn"
+        ref={btnRef}
         onClick={() => setOpen(!open)}
         title="View all prices"
       >
         &#x20bd;
       </button>
-      {open && (
-        <div className="price-popup">
+      {open && createPortal(
+        <div
+          className="price-popup price-popup-portal"
+          ref={popupRef}
+          style={{
+            top: pos.flipUp ? "auto" : pos.top,
+            bottom: pos.flipUp ? window.innerHeight - pos.top + 4 : "auto",
+            left: pos.left,
+            transform: "translateX(-100%)",
+          }}
+        >
           <div className="price-popup-header">{item.shortName} — Prices</div>
 
           <div className="price-popup-tabs">
@@ -214,7 +248,8 @@ export default function PricePopup({ item }) {
               )}
             </>
           )}
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

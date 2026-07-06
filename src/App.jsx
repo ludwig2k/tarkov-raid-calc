@@ -3,6 +3,7 @@ import SearchBar from "./components/SearchBar";
 import LootList from "./components/LootList";
 import TotalBar from "./components/TotalBar";
 import LoadoutBuilder from "./components/LoadoutBuilder";
+import MapsTab from "./components/MapsTab";
 import { useItemSearch } from "./hooks/useItemSearch";
 import "./App.css";
 
@@ -68,6 +69,12 @@ function App() {
         >
           Loadout Builder
         </button>
+        <button
+          className={`tab-btn ${tab === "maps" ? "active" : ""}`}
+          onClick={() => setTab("maps")}
+        >
+          Map Routes
+        </button>
       </nav>
 
       {loading ? (
@@ -75,6 +82,8 @@ function App() {
           <div className="loading-spinner" />
           <p>Loading item database from tarkov.dev...</p>
         </div>
+      ) : tab === "maps" ? (
+        <MapsTab allItems={allItems} />
       ) : tab === "loot" ? (
         <>
           <SearchBar onAdd={handleAdd} search={search} loading={loading} />
